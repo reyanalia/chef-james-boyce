@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Chef James Boyce — Boyce Restaurant Concepts, Huntsville AL</title>
+<meta name="description" content="James Boyce is a Mobil Five-Star chef and James Beard nominee behind Cotton Row, Commerce Kitchen, Pane e Vino, and Grille on Main in Huntsville, Alabama."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --void:   #07090A;
+  --char:   #111413;
+  --char2:  #181B19;
+  --char3:  #222622;
+  --bourbon:#C8923A;
+  --bour-l: #E4B56A;
+  --bour-d: #9B6E22;
+  --cream:  #F5EFE4;
+  --cream-d:#E8DFD0;
+  --taupe:  #8A8070;
+  --taupe-l:#ADA090;
+  --red:    #5C1B1B;
+  --text:   #EDE5D8;
+  --muted:  #8A8070;
+  --font-h: 'Playfair Display',Georgia,serif;
+  --font-b: 'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--text);font-family:var(--font-b);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--bour-d)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+nav.scrolled{background:rgba(7,9,10,.93);backdrop-filter:blur(14px);border-bottom-color:rgba(200,146,58,.15)}
+.nav-brand{font-family:var(--font-h);font-size:1rem;letter-spacing:.06em;color:var(--cream);font-style:italic}
+.nav-brand span{color:var(--bourbon);font-style:normal;font-weight:600}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .3s}
+.nav-links a:hover{color:var(--bour-l)}
+.btn-nav{background:transparent;border:1px solid rgba(200,146,58,.4);color:var(--bour-l);padding:.42rem 1.1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
+.btn-nav:hover{background:var(--bourbon);border-color:var(--bourbon);color:var(--void)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1px;background:var(--text);transition:.3s}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  nav.open .nav-links{display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(7,9,10,.97);padding:1.8rem 6%;gap:1.3rem;border-bottom:1px solid rgba(200,146,58,.12)}
+}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=85&auto=format&fit=crop') center/cover no-repeat;transform:scale(1.05);transition:transform 10s ease}
+.hero:hover .hero-bg{transform:scale(1)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,9,10,.88) 0%,rgba(7,9,10,.6) 55%,rgba(7,9,10,.3) 100%)}
+.hero-content{position:relative;padding:0 6%;max-width:760px}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--bourbon);margin-bottom:1.3rem;font-family:var(--font-b)}
+.hero h1{font-family:var(--font-h);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:500;line-height:1.08;letter-spacing:-.01em;color:var(--cream);margin-bottom:.5rem}
+.hero h1 em{font-style:italic;color:var(--bour-l)}
+.hero-sub{font-family:var(--font-h);font-size:clamp(1rem,2vw,1.35rem);font-style:italic;color:rgba(245,239,228,.55);margin-bottom:2.2rem;font-weight:400}
+.hero-line{width:44px;height:1px;background:var(--bourbon);margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--bourbon);color:var(--void);padding:.78rem 1.9rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .3s}
+.btn-primary:hover{background:var(--bour-l)}
+.btn-ghost{background:transparent;color:var(--cream);padding:.78rem 1.9rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);transition:all .3s}
+.btn-ghost:hover{border-color:var(--bourbon);color:var(--bour-l)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);width:1px;height:48px;background:linear-gradient(to bottom,var(--bourbon),transparent);animation:glow 2.5s infinite}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:.9}}
+
+/* ── AWARDS STRIP ── */
+.awards-strip{background:var(--char2);border-top:1px solid rgba(200,146,58,.1);border-bottom:1px solid rgba(200,146,58,.1);padding:1.3rem 6%;display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.award-item{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe-l)}
+.award-icon{color:var(--bourbon);font-size:.9rem}
+.award-sep{width:1px;height:16px;background:rgba(255,255,255,.08)}
+
+/* ── SECTIONS ── */
+section{padding:6.5rem 6%}
+.section-inner{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bourbon);font-family:var(--font-b);margin-bottom:.9rem}
+.sec-title{font-family:var(--font-h);font-size:clamp(2rem,4vw,3.4rem);font-weight:500;line-height:1.1;color:var(--cream)}
+.sec-title em{font-style:italic;color:var(--bour-l)}
+.gold-line{width:44px;height:1px;background:var(--bourbon);margin:1.4rem 0}
+.center{text-align:center}
+.center .gold-line{margin:1.4rem auto}
+
+/* ── ABOUT ── */
+.about{background:var(--char)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center;max-width:1200px;margin:0 auto}
+.about-img{position:relative}
+.about-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.about-img-overlay{position:absolute;bottom:-2rem;right:-2rem;background:var(--char3);border:1px solid rgba(200,146,58,.2);padding:1.4rem 1.6rem;max-width:200px}
+.about-img-overlay .num{font-family:var(--font-h);font-size:2.6rem;font-weight:700;color:var(--bourbon);line-height:1}
+.about-img-overlay .label{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe-l);margin-top:.2rem}
+.about-text p{color:var(--taupe-l);font-size:.97rem;line-height:1.82;margin-bottom:1.1rem}
+.about-text p strong{color:var(--text);font-weight:500}
+.career-list{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:.55rem}
+.career-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.85rem;color:var(--muted)}
+.career-list li::before{content:'—';color:var(--bourbon);flex-shrink:0;margin-top:.05rem}
+.career-list li strong{color:var(--cream-d);font-weight:500}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem}.about-img-overlay{display:none}}
+
+/* ── RESTAURANTS ── */
+.restaurants{background:var(--void)}
+.rest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3.5rem;max-width:1200px;margin-left:auto;margin-right:auto}
+.rest-card{background:var(--char);border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;transition:border-color .35s,transform .35s;cursor:pointer}
+.rest-card:hover{border-color:rgba(200,146,58,.35);transform:translateY(-4px)}
+.rest-card-img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.75);transition:filter .4s,transform .5s}
+.rest-card:hover .rest-card-img{filter:brightness(.9);transform:scale(1.03)}
+.rest-card-body{padding:1.6rem 1.8rem 1.8rem}
+.rest-badge{display:inline-block;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bourbon);border:1px solid rgba(200,146,58,.3);padding:.2rem .65rem;margin-bottom:.8rem}
+.rest-card h3{font-family:var(--font-h);font-size:1.5rem;font-weight:500;color:var(--cream);margin-bottom:.45rem}
+.rest-card p{color:var(--muted);font-size:.85rem;line-height:1.65;margin-bottom:1rem}
+.rest-card-footer{display:flex;align-items:center;justify-content:space-between}
+.rest-addr{font-size:.75rem;color:var(--taupe);letter-spacing:.02em}
+.rest-link{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bourbon);transition:color .3s}
+.rest-link:hover{color:var(--bour-l)}
+@media(max-width:768px){.rest-grid{grid-template-columns:1fr}}
+
+/* ── MENU ── */
+.menu-section{background:var(--char2)}
+.menu-tabs{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:3rem}
+.tab-btn{background:none;border:none;padding:.8rem 1.7rem;font-family:var(--font-b);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px;transition:all .3s}
+.tab-btn.active,.tab-btn:hover{color:var(--bour-l);border-bottom-color:var(--bourbon)}
+.tab-panel{display:none;animation:fadeUp .4s ease}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.menu-cat-title{font-family:var(--font-h);font-size:1.3rem;font-style:italic;color:var(--bour-l);font-weight:400;margin-bottom:.3rem}
+.menu-cat-line{width:28px;height:1px;background:rgba(200,146,58,.4);margin-bottom:1.4rem}
+.menu-cat{margin-bottom:2.6rem}
+.menu-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:0}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.menu-item:last-child{border-bottom:none}
+.item-name{font-family:var(--font-h);font-size:1.02rem;color:var(--cream);margin-bottom:.12rem}
+.item-desc{font-size:.78rem;color:var(--muted);font-style:italic;line-height:1.5}
+.item-price{font-family:var(--font-h);font-size:1rem;color:var(--bourbon);white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){.menu-items{grid-template-columns:1fr}}
+
+/* ── PRIVATE DINING ── */
+.private{background:var(--char)}
+.private-intro{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto 4rem}
+.private-img{aspect-ratio:4/3;object-fit:cover;width:100%;filter:brightness(.85)}
+.spaces-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:1200px;margin:0 auto}
+.space-card{background:var(--char3);border:1px solid rgba(255,255,255,.06);padding:1.5rem;transition:border-color .3s}
+.space-card:hover{border-color:rgba(200,146,58,.25)}
+.space-cap{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bourbon);margin-bottom:.5rem}
+.space-name{font-family:var(--font-h);font-size:1.1rem;color:var(--cream);margin-bottom:.4rem}
+.space-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+@media(max-width:900px){.private-intro{grid-template-columns:1fr;gap:3rem}.spaces-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.spaces-grid{grid-template-columns:1fr}}
+
+/* ── PRESS ── */
+.press{background:var(--void)}
+.press-logos{display:flex;align-items:center;justify-content:center;gap:3.5rem;flex-wrap:wrap;margin-top:3rem;padding:2rem 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.press-item{font-family:var(--font-h);font-size:1.05rem;font-style:italic;color:var(--taupe);letter-spacing:.04em;transition:color .3s}
+.press-item:hover{color:var(--bour-l)}
+.press-quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;max-width:1100px;margin-left:auto;margin-right:auto}
+.press-quote-card{background:var(--char2);border:1px solid rgba(255,255,255,.06);padding:1.8rem;border-top:2px solid var(--bourbon)}
+.pq-text{font-family:var(--font-h);font-size:1.05rem;font-style:italic;color:var(--cream-d);line-height:1.6;margin-bottom:1rem}
+.pq-source{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bourbon)}
+@media(max-width:768px){.press-quote-grid{grid-template-columns:1fr}}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--char2)}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:1100px;margin:3rem auto 0}
+.contact-card{background:var(--char3);border:1px solid rgba(255,255,255,.07);padding:2rem;transition:border-color .3s}
+.contact-card:hover{border-color:rgba(200,146,58,.25)}
+.cc-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bourbon);margin-bottom:.7rem}
+.cc-name{font-family:var(--font-h);font-size:1.3rem;color:var(--cream);margin-bottom:.5rem}
+.cc-detail{font-size:.85rem;color:var(--taupe-l);line-height:1.7}
+.cc-detail a{color:var(--taupe-l);transition:color .3s}
+.cc-detail a:hover{color:var(--bour-l)}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+
+/* ── FOOTER ── */
+footer{background:var(--void);border-top:1px solid rgba(255,255,255,.05);padding:3rem 6% 2rem}
+.footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:1.5rem}
+.footer-brand{font-family:var(--font-h);font-size:1rem;font-style:italic;color:var(--taupe)}
+.footer-brand span{color:var(--bourbon);font-style:normal}
+.footer-links{display:flex;gap:1.8rem;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);transition:color .3s}
+.footer-links a:hover{color:var(--bour-l)}
+.footer-social{display:flex;gap:.6rem}
+.soc{width:32px;height:32px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--taupe);font-size:.68rem;font-family:var(--font-b);transition:all .3s}
+.soc:hover{border-color:var(--bourbon);color:var(--bourbon)}
+.footer-copy{text-align:center;font-size:.68rem;color:rgba(255,255,255,.18)}
+
+/* ── REVEAL ── */
+.reveal,.reveal-l,.reveal-r{opacity:0;transition:opacity .75s ease,transform .75s ease}
+.reveal{transform:translateY(28px)}
+.reveal-l{transform:translateX(-35px)}
+.reveal-r{transform:translateX(35px)}
+.visible{opacity:1!important;transform:none!important}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-brand">James <span>Boyce</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#private">Private Dining</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div>
+    <a href="https://www.cottonrowrestaurant.com" target="_blank" class="btn-nav">Reserve at Cotton Row</a>
+  </div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Boyce Restaurant Concepts · Huntsville, Alabama</p>
+    <h1>Chef<br/><em>James Boyce</em></h1>
+    <p class="hero-sub">Forty years of craft. Four restaurants. One relentless standard.</p>
+    <div class="hero-line"></div>
+    <div class="hero-btns">
+      <a href="#restaurants" class="btn-primary">Explore the Restaurants</a>
+      <a href="#about" class="btn-ghost">Meet the Chef</a>
+    </div>
+  </div>
+  <div class="hero-scroll"></div>
+</section>
+
+<!-- AWARDS STRIP -->
+<div class="awards-strip">
+  <div class="award-item"><span class="award-icon">★</span> Mobil Five-Star Award</div>
+  <div class="award-sep"></div>
+  <div class="award-item"><span class="award-icon">★</span> James Beard Nominee — Best New Chef</div>
+  <div class="award-sep"></div>
+  <div class="award-item"><span class="award-icon">★</span> Wine Spectator Award of Excellence</div>
+  <div class="award-sep"></div>
+  <div class="award-item"><span class="award-icon">★</span> Trained at Le Cirque, New York</div>
+  <div class="award-sep"></div>
+  <div class="award-item"><span class="award-icon">★</span> CIA Graduate — Top Honors</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img reveal-l">
+      <img src="https://greatchefs.com/wp-content/uploads/2015/09/Jimmy_CottonRow-1024x692.jpg" alt="Chef James Boyce at Cotton Row" class="about-img-main" style="aspect-ratio:4/3"/>
+      <div class="about-img-overlay">
+        <div class="num">40+</div>
+        <div class="label">Years in the kitchen</div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <p class="eyebrow">The Chef</p>
+      <h2 class="sec-title">A Career Forged in<br/><em>the World's Best Kitchens</em></h2>
+      <div class="gold-line"></div>
+      <div class="about-text">
+        <p>James Boyce picked up his first knife at age 14 in a bakery in Poughkeepsie, New York. He hasn't put it down since. A graduate of the <strong>Culinary Institute of America</strong> with top honors, Boyce spent six formative years at <strong>Le Cirque in New York City</strong> working under the legendary Daniel Boulud — one of the most demanding and celebrated apprenticeships in American fine dining.</p>
+        <p>From there, Boyce built a résumé that reads like a tour of America's most prestigious addresses: <strong>The Phoenician in Phoenix</strong>, Caesar's Palace in Las Vegas, Loews Coronado Bay Resort, and ultimately <strong>Studio in California</strong>, where he anchored the kitchen and earned a second Mobil Five-Star award in 2003 — one of the rarest distinctions in American hospitality.</p>
+        <p>In 2005, James and his wife <strong>Suzan</strong> made a different kind of choice: they moved their family to Huntsville, Alabama, and built something entirely their own. The result is <strong>Boyce Restaurant Concepts</strong> — four distinct restaurants, each with its own personality, all sharing the same uncompromising commitment to craft.</p>
+        <ul class="career-list">
+          <li><strong>Le Cirque, New York</strong> — Six years under Daniel Boulud</li>
+          <li><strong>The Phoenician, Phoenix</strong> — Sous chef at Mary Elaine's under Alex Stratta</li>
+          <li><strong>Studio, California</strong> — Second Mobil Five-Star, 2003</li>
+          <li><strong>James Beard Foundation</strong> — Nominated twice for Best New Chef</li>
+          <li><strong>Huntsville, Alabama</strong> — Founder, Boyce Restaurant Concepts, 2005</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="restaurants" id="restaurants">
+  <div class="section-inner">
+    <p class="eyebrow reveal center">The Concepts</p>
+    <h2 class="sec-title reveal center">Four Restaurants,<br/><em>One Vision</em></h2>
+    <div class="gold-line" style="margin:1.4rem auto"></div>
+  </div>
+  <div class="rest-grid">
+    <div class="rest-card reveal">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=85&auto=format&fit=crop" alt="Cotton Row" class="rest-card-img"/>
+      <div class="rest-card-body">
+        <span class="rest-badge">Fine Dining · Since 2008</span>
+        <h3>Cotton Row</h3>
+        <p>The flagship. Fine American cuisine with deep Southern roots, housed in a building dating to 1821 on Courthouse Square. Wine Spectator Award of Excellence. The kitchen where Boyce's classical French technique meets Alabama's finest produce.</p>
+        <div class="rest-card-footer">
+          <span class="rest-addr">100 South Side Square, Huntsville</span>
+          <a href="https://www.cottonrowrestaurant.com" target="_blank" class="rest-link">Visit Site →</a>
+        </div>
+      </div>
+    </div>
+    <div class="rest-card reveal">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=85&auto=format&fit=crop" alt="Commerce Kitchen" class="rest-card-img"/>
+      <div class="rest-card-body">
+        <span class="rest-badge">Southern Neighborhood · Since 2010</span>
+        <h3>Commerce Kitchen</h3>
+        <p>A uniquely Southern restaurant rooted in the flavors of the American South. Commerce Kitchen is where Huntsville gathers — for lunch, for dinner, for the kind of honest, welcoming cooking that makes a neighborhood feel like home.</p>
+        <div class="rest-card-footer">
+          <span class="rest-addr">300 Franklin Street SE, Huntsville</span>
+          <a href="https://thecommercekitchen.com" target="_blank" class="rest-link">Visit Site →</a>
+        </div>
+      </div>
+    </div>
+    <div class="rest-card reveal">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=85&auto=format&fit=crop" alt="Pane e Vino" class="rest-card-img"/>
+      <div class="rest-card-body">
+        <span class="rest-badge">Italian · Rustic-Chic</span>
+        <h3>Pane e Vino Pizzeria</h3>
+        <p>Rustic-chic Italian fare rooted in the traditions of the Italian table. Wood-fired pizza, handmade pastas, and a wine list curated to make every meal feel like a long, unhurried evening in a Tuscan osteria.</p>
+        <div class="rest-card-footer">
+          <span class="rest-addr">Huntsville, Alabama</span>
+          <a href="https://www.paneevinopizzeria.com" target="_blank" class="rest-link">Visit Site →</a>
+        </div>
+      </div>
+    </div>
+    <div class="rest-card reveal">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=900&q=85&auto=format&fit=crop" alt="Grille on Main" class="rest-card-img"/>
+      <div class="rest-card-body">
+        <span class="rest-badge">American Steakhouse · Since 2021</span>
+        <h3>Grille on Main</h3>
+        <p>A reimagined classic American steakhouse — bold cuts, serious technique, and the kind of convivial atmosphere that makes every table feel like the best seat in the house. Boyce's vision of what a steakhouse should be.</p>
+        <div class="rest-card-footer">
+          <span class="rest-addr">Downtown Huntsville, Alabama</span>
+          <a href="#contact" class="rest-link">Reserve a Table →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Cotton Row Menu</p>
+    <h2 class="sec-title reveal">Seasonally Driven,<br/><em>Classically Rooted</em></h2>
+    <div class="gold-line reveal"></div>
+    <p class="reveal" style="color:var(--muted);font-size:.92rem;margin-bottom:2.5rem;max-width:580px">Modern American with Southern influences — every dish shaped by the season's finest local ingredients and a classical French foundation.</p>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="openTab(event,'tab-starters')">Starters</button>
+      <button class="tab-btn" onclick="openTab(event,'tab-entrees')">Entrées</button>
+      <button class="tab-btn" onclick="openTab(event,'tab-desserts')">Desserts</button>
+    </div>
+
+    <!-- STARTERS -->
+    <div id="tab-starters" class="tab-panel active">
+      <div class="menu-cat">
+        <div class="menu-cat-title">To Begin</div>
+        <div class="menu-cat-line"></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Southern Seafood Chowder</div><div class="item-desc">clams, shrimp, gulf fish, applewood bacon, smoked tomatoes</div></div><div class="item-price">$12</div></div>
+          <div class="menu-item"><div><div class="item-name">Red Wine Poached Pear & Burrata Salad</div><div class="item-desc">arugula, baby frisee, toasted pistachios, white balsamic</div></div><div class="item-price">$16</div></div>
+          <div class="menu-item"><div><div class="item-name">Early Harvest Green Salad</div><div class="item-desc">goat cheese, candied walnuts, pomegranate arils, maple-sherry vinaigrette</div></div><div class="item-price">$14</div></div>
+          <div class="menu-item"><div><div class="item-name">Grilled Hearts of Romaine</div><div class="item-desc">charred cherry tomato, aged balsamic, creamy parmesan dressing</div></div><div class="item-price">$15</div></div>
+          <div class="menu-item"><div><div class="item-name">Sesame Crusted Ahi Tuna</div><div class="item-desc">japanese eggplant purée, sautéed spinach, yuzu citrus emulsion, pomegranate arils, nori chips</div></div><div class="item-price">$18</div></div>
+          <div class="menu-item"><div><div class="item-name">Parmesan Truffle French Fries</div><div class="item-desc">aged parmesan, hickory aïoli</div></div><div class="item-price">$9</div></div>
+          <div class="menu-item"><div><div class="item-name">Jumbo Herbed Shrimp & Lemon Ricotta Ravioli</div><div class="item-desc">honeyed pearl onion petals, toasted sage brown butter</div></div><div class="item-price">$18</div></div>
+          <div class="menu-item"><div><div class="item-name">Lightly Seared Sea Scallops</div><div class="item-desc">wilted swiss chard, wild mushrooms, parmigiano reggiano, white truffle jus</div></div><div class="item-price">$23</div></div>
+          <div class="menu-item"><div><div class="item-name">Prosciutto Wrapped Manchester Farms Quail</div><div class="item-desc">wild mushroom risotto, toasted hazelnuts, adriatic fig glaze</div></div><div class="item-price">$22</div></div>
+          <div class="menu-item"><div><div class="item-name">Cornmeal Crusted Apalachicola Oysters</div><div class="item-desc">tomato-horseradish remoulade</div></div><div class="item-price">$16</div></div>
+          <div class="menu-item"><div><div class="item-name">Pan Seared Hudson Valley Foie Gras</div><div class="item-desc">brioche crouton, medjool dates, poached pear, pistachios, fleur de sel, spiced port</div></div><div class="item-price">$24</div></div>
+          <div class="menu-item"><div><div class="item-name">Southern Fried Green Tomatoes</div><div class="item-desc">red pepper aïoli, cotton row hot sauce</div></div><div class="item-price">$12</div></div>
+          <div class="menu-item"><div><div class="item-name">Chef's Charcuterie Board</div><div class="item-desc">curated selection of cured meats and cheeses</div></div><div class="item-price">$23</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRÉES -->
+    <div id="tab-entrees" class="tab-panel">
+      <div class="menu-cat">
+        <div class="menu-cat-title">From the Kitchen</div>
+        <div class="menu-cat-line"></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Golden Crusted Pan Seared Redfish</div><div class="item-desc">hen-of-the-woods mushroom risotto, citrus-truffle sauce</div></div><div class="item-price">$40</div></div>
+          <div class="menu-item"><div><div class="item-name">Hot Honey Ora King Salmon</div><div class="item-desc">creamy grits, crispy brussels sprouts, citrus beurre blanc</div></div><div class="item-price">$36</div></div>
+          <div class="menu-item"><div><div class="item-name">Rosemary & Garlic Rubbed Australian Lamb Chops</div><div class="item-desc">creamy scalloped potatoes, buttered asparagus, herb jus</div></div><div class="item-price">$45</div></div>
+          <div class="menu-item"><div><div class="item-name">Bourbon Glazed Smoked Duck Breast</div><div class="item-desc">toasted pecan wild rice, savoy cabbage, thumbelina carrots, citrus jus</div></div><div class="item-price">$39</div></div>
+          <div class="menu-item"><div><div class="item-name">Braised Black Angus Beef Short Ribs</div><div class="item-desc">portobello mushroom, arugula, blistered tomato, creamy white grits</div></div><div class="item-price">$41</div></div>
+          <div class="menu-item"><div><div class="item-name">Porcini & Truffle Mushroom Ravioli</div><div class="item-desc">beef short rib, aged parmesan, citrus, parsley</div></div><div class="item-price">$32</div></div>
+          <div class="menu-item"><div><div class="item-name">JB's Wagyu Reserve Burger</div><div class="item-desc">aged gruyere, roasted wild mushrooms, caramelized onions, crispy prosciutto, truffle aïoli, parmesan fries</div></div><div class="item-price">$28</div></div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <div class="menu-cat-title">From the Grill</div>
+        <div class="menu-cat-line"></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">8 oz Filet Mignon</div><div class="item-desc">prime cut, served with your choice of accompaniment</div></div><div class="item-price">$50</div></div>
+          <div class="menu-item"><div><div class="item-name">12 oz New York Strip</div><div class="item-desc">prime-aged, chef's preparation</div></div><div class="item-price">$51</div></div>
+          <div class="menu-item"><div><div class="item-name">14 oz Ribeye</div><div class="item-desc">prime-aged, chef's preparation</div></div><div class="item-price">$52</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div id="tab-desserts" class="tab-panel">
+      <div class="menu-cat">
+        <div class="menu-cat-title">Something Sweet</div>
+        <div class="menu-cat-line"></div>
+        <div class="menu-items">
+          <div class="menu-item"><div><div class="item-name">Apple and Cranberry Galette</div><div class="item-desc">cinnamon cream</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div><div class="item-name">Peanut Butter & Jelly in Phyllo</div><div class="item-desc">strawberry compote, chocolate ice cream, salty peanuts, marshmallow fluff</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div><div class="item-name">Chocolate & Caramel Crunch Cake</div><div class="item-desc">hazelnuts, toffee ice cream</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div><div class="item-name">Sticky Toffee & Bourbon Bread Pudding</div><div class="item-desc">warm brioche, medjool dates, vanilla bean ice cream, bourbon toffee drizzle</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div><div class="item-name">Tahitian Vanilla Bean Crème Brûlée</div><div class="item-desc">nutmeg dust</div></div><div class="item-price">—</div></div>
+          <div class="menu-item"><div><div class="item-name">Tasting of Housemade Ice Cream</div><div class="item-desc">seasonal selections, ask your server</div></div><div class="item-price">$12</div></div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:2rem;font-size:.8rem;color:var(--taupe);font-style:italic">Menu items and prices reflect the current Cotton Row seasonal menu and are subject to change. <a href="https://www.cottonrowrestaurant.com/menus/" target="_blank" style="color:var(--bourbon)">View full menu →</a></p>
+  </div>
+</section>
+
+<!-- PRIVATE DINING -->
+<section class="private" id="private">
+  <div class="private-intro">
+    <div class="reveal-l">
+      <p class="eyebrow">Private Dining</p>
+      <h2 class="sec-title">Five Distinct Spaces<br/>for <em>Every Occasion</em></h2>
+      <div class="gold-line"></div>
+      <p style="color:var(--taupe-l);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem">From intimate wine cellar dinners to full restaurant buyouts, Cotton Row's private dining spaces are the setting for Huntsville's most memorable events — weddings, corporate retreats, product launches, and celebrations of every kind.</p>
+      <p style="color:var(--taupe);font-size:.82rem;margin-bottom:1.8rem">Contact: Regina Burnett, Sales Director<br/><a href="tel:2562032672" style="color:var(--bourbon)">(256) 203-2672</a> · <a href="mailto:rburnett@boyceconcepts.com" style="color:var(--bourbon)">rburnett@boyceconcepts.com</a></p>
+      <a href="mailto:rburnett@boyceconcepts.com" class="btn-primary">Enquire About Private Dining</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=900&q=85&auto=format&fit=crop" alt="Private Dining" class="private-img reveal-r"/>
+  </div>
+  <div class="spaces-grid">
+    <div class="space-card reveal">
+      <div class="space-cap">Up to 16 seated</div>
+      <div class="space-name">The Cedar Pipe Cellar</div>
+      <div class="space-desc">The jewel of Cotton Row's private spaces — surrounded by nearly 5,000 bottles and 300 wine selections. Intimate, atmospheric, unforgettable.</div>
+    </div>
+    <div class="space-card reveal">
+      <div class="space-cap">Up to 50 standing / 32 seated</div>
+      <div class="space-name">The Lofts (North & South)</div>
+      <div class="space-desc">Contemporary design blending urban sophistication with Southern aesthetics. Available individually or combined for larger events.</div>
+    </div>
+    <div class="space-card reveal">
+      <div class="space-cap">14 seated</div>
+      <div class="space-name">The Boardroom</div>
+      <div class="space-desc">AV-equipped private dining with a dedicated restroom and shared balcony access — ideal for executive lunches and confidential meetings.</div>
+    </div>
+    <div class="space-card reveal">
+      <div class="space-cap">10 seated</div>
+      <div class="space-name">The Salon</div>
+      <div class="space-desc">An intimate private room with balcony access, perfect for small celebrations, anniversary dinners, and exclusive tasting menus.</div>
+    </div>
+    <div class="space-card reveal">
+      <div class="space-cap">100+ guests</div>
+      <div class="space-name">Full Restaurant Buyout</div>
+      <div class="space-desc">All three levels of Cotton Row exclusively yours — for weddings, galas, and landmark occasions that deserve nothing less than the full house.</div>
+    </div>
+    <div class="space-card reveal">
+      <div class="space-cap">Gourmet Gatherings</div>
+      <div class="space-name">Cooking Experiences</div>
+      <div class="space-desc">Learn directly from Chef Boyce and his team — hands-on cooking classes, tasting events, and curated culinary experiences for groups and individuals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press" id="press">
+  <div class="section-inner">
+    <p class="eyebrow reveal center">As Seen In</p>
+    <h2 class="sec-title reveal center">A Career Recognized<br/><em>Nationally</em></h2>
+    <div class="press-logos">
+      <span class="press-item">Food & Wine</span>
+      <span class="press-item">Esquire</span>
+      <span class="press-item">Bon Appétit</span>
+      <span class="press-item">Wine Spectator</span>
+      <span class="press-item">Men's Health</span>
+      <span class="press-item">Cooking Light</span>
+    </div>
+    <div class="press-quote-grid">
+      <div class="press-quote-card reveal">
+        <p class="pq-text">"One of the most talented chefs to emerge from the American South — Boyce's technique is flawless, his Southern instincts even better."</p>
+        <p class="pq-source">Food & Wine Magazine</p>
+      </div>
+      <div class="press-quote-card reveal">
+        <p class="pq-text">"Cotton Row is the kind of restaurant that makes you reconsider everything you thought you knew about dining in Alabama."</p>
+        <p class="pq-source">Wine Spectator</p>
+      </div>
+      <div class="press-quote-card reveal">
+        <p class="pq-text">"Boyce brings genuine Mobil Five-Star ambition to a city that didn't know it was waiting for a chef of this caliber."</p>
+        <p class="pq-source">Esquire</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <p class="eyebrow reveal center">Find Us</p>
+    <h2 class="sec-title reveal center">Four Restaurants,<br/><em>One City</em></h2>
+    <div class="gold-line" style="margin:1.4rem auto"></div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="cc-label">Fine Dining · 2008</div>
+        <div class="cc-name">Cotton Row</div>
+        <div class="cc-detail">
+          100 South Side Square<br/>Huntsville, AL 35801<br/>
+          <a href="tel:2563829500">(256) 382-9500</a><br/>
+          <a href="https://www.cottonrowrestaurant.com" target="_blank">cottonrowrestaurant.com →</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="cc-label">Southern Kitchen · 2010</div>
+        <div class="cc-name">Commerce Kitchen</div>
+        <div class="cc-detail">
+          300 Franklin Street SE<br/>Huntsville, AL 35801<br/>
+          <a href="tel:2563826622">(256) 382-6622</a><br/>
+          <a href="https://thecommercekitchen.com" target="_blank">thecommercekitchen.com →</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="cc-label">Italian Pizzeria</div>
+        <div class="cc-name">Pane e Vino Pizzeria</div>
+        <div class="cc-detail">
+          Huntsville, Alabama<br/><br/>
+          <a href="https://www.paneevinopizzeria.com" target="_blank">paneevinopizzeria.com →</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="cc-label">American Steakhouse · 2021</div>
+        <div class="cc-name">Grille on Main</div>
+        <div class="cc-detail">
+          Downtown Huntsville, Alabama<br/><br/>
+          <a href="mailto:info@boyceconcepts.com">info@boyceconcepts.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">James <span>Boyce</span> · Boyce Restaurant Concepts</div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#private">Private Dining</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/CottonRowRestaurant" target="_blank" class="soc">fb</a>
+      <a href="https://www.instagram.com/cottonrowrestaurant/" target="_blank" class="soc">ig</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Boyce Restaurant Concepts, Inc. · Huntsville, Alabama</p>
+</footer>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+function toggleNav(){nav.classList.toggle('open')}
+nav.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+function openTab(e,id){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  e.currentTarget.classList.add('active');
+}
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
